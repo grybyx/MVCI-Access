@@ -242,7 +242,7 @@ void settings_defaults(Settings* s) {
     memset(s, 0, sizeof(*s));
     s->modLang = 0; s->rate = 0; s->volume = 100;
     s->duckSpeech = 1; s->duckTones = 0; s->duckLevel = 60;
-    s->readTexts = 1; s->readHelp = 1; s->readStory = 1; s->readSubs = 0; s->readOther = 1;
+    s->readTexts = 1; s->readHelp = 1; s->readStory = 1; s->readSubs = 0; s->movieDesc = 1; s->readOther = 1;
     s->menuTones = 1; s->toneVolume = 70;
     s->oppTone = 1; s->oppLow = 1; s->toneSide = 0; s->oppToneVol = 100; s->sideSwitch = 1; s->lowHealth = 1; s->oppWeak = 1;
     s->roundInfo = 1; s->meterInfo = 1; s->infinityInfo = 1; s->tagInfo = 1; s->fightStartTone = 1; s->playerSide = 0;
@@ -256,7 +256,7 @@ static IniKey* ini_keys(int* n) {
     static IniKey k[] = {
         {"ModLang", &S.modLang}, {"Rate", &S.rate}, {"Volume", &S.volume},
         {"DuckSpeech", &S.duckSpeech}, {"DuckTones", &S.duckTones}, {"DuckLevel", &S.duckLevel},
-        {"ReadTexts", &S.readTexts}, {"ReadHelp", &S.readHelp}, {"ReadStory", &S.readStory}, {"ReadSubtitles", &S.readSubs}, {"ReadOther", &S.readOther},
+        {"ReadTexts", &S.readTexts}, {"ReadHelp", &S.readHelp}, {"ReadStory", &S.readStory}, {"ReadSubtitles", &S.readSubs}, {"MovieDescriptions", &S.movieDesc}, {"ReadOther", &S.readOther},
         {"MenuTones", &S.menuTones}, {"ToneVolume", &S.toneVolume},
         {"OpponentTone", &S.oppTone}, {"OpponentCrouchTone", &S.oppLow}, {"ToneSide", &S.toneSide}, {"OpponentToneVolume", &S.oppToneVol}, {"SideSwitch", &S.sideSwitch},
         {"LowHealth", &S.lowHealth}, {"OpponentWeak", &S.oppWeak}, {"RoundInfo", &S.roundInfo},

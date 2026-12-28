@@ -1,8 +1,14 @@
-MvCInfiniteAccess 0.1.3 - accessibility mod for Marvel vs. Capcom: Infinite
+MvCInfiniteAccess 0.1.5 - accessibility mod for Marvel vs. Capcom: Infinite
 ===========================================================================
 (Deutsche Anleitung weiter unten)
 
 ENGLISH
+
+New in version 0.1.5
+- Button hints now name the button in all menus, for example "RB: Skip" when a movie is paused.
+
+New in version 0.1.4
+- Story movies are described: short sentences about who is shown and what happens, mostly in gaps between the dialogue (469 descriptions in all 80 story movies). Switch: mod menu, Reading, "Describe movies".
 
 New in version 0.1.3
 - Your own side is now taken from the game (which team the computer controls). In version 0.1.1 the mod sometimes mixed you up with the opponent, so left and right were swapped and "Lost" was announced after a win.
@@ -80,6 +86,12 @@ GNU General Public License v3.0, see MVCI\Binaries\Win64\MvCInfiniteAccess\LICEN
 
 
 DEUTSCH
+
+Neu in Version 0.1.5
+- Tastenhinweise nennen jetzt in allen Menüs die Taste, zum Beispiel "RB: Überspringen", wenn ein Film pausiert ist.
+
+Neu in Version 0.1.4
+- Die Filme im Story-Modus werden beschrieben: kurze Sätze, wer zu sehen ist und was passiert, meist in Sprechpausen (469 Beschreibungen in allen 80 Story-Filmen). Schalter: Mod-Menü, Vorlesen, "Filme beschreiben".
 
 Neu in Version 0.1.3
 - Deine eigene Seite kommt jetzt aus dem Spiel (welches Team der Computer steuert). In Version 0.1.1 hat der Mod dich manchmal mit dem Gegner verwechselt; dann waren links und rechts vertauscht, und nach einem Sieg kam "Verloren".

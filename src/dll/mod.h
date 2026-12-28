@@ -3,8 +3,8 @@
 #include "rt.h"
 
 #define MOD_NAME "MvCInfiniteAccess"
-#define MOD_VERSION "0.1.3"
-#define MENU_VERSION 2
+#define MOD_VERSION "0.1.5"
+#define MENU_VERSION 3
 #define CONTROLS_VERSION 1
 
 typedef uintptr_t uptr;
@@ -37,6 +37,7 @@ struct Settings {
     int readHelp;         // Beschreibungen und Tastenhinweise vorlesen
     int readStory;        // Einblendungen (Ort, Laden, Ergebnis, Missionsziel)
     int readSubs;         // Untertitel vorlesen
+    int movieDesc;        // kurze Beschreibungen der Story-Filme
     int readOther;        // neue Texte auf unbekannten Bildschirmen vorlesen
     int menuTones;        // Toene im Mod-Menue vorspielen
     int toneVolume;       // 0..100

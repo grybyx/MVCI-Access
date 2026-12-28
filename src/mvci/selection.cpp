@@ -591,7 +591,7 @@ std::wstring SelectionCapture::button_name(Address image,bool only_buttons)const
  for(const auto g:glyph_names)if(x==g)return x;
  if(x==L"NA"||x==L"N_A"||x==L"None"||x==L"Blank")return L"-";
  if(x==L"SP_L")return de?L"Ansicht":L"View";
- if(x==L"SP_R")return de?L"Menü":L"Menu";
+ if(x==L"SP_R")return L"Start";
  if(x==L"Dir")return de?L"Steuerkreuz":L"D-pad";
  if(x==L"Sti")return L"Stick";
  for(auto& c:x)if(c==L'_')c=L' ';

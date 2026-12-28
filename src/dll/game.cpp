@@ -340,6 +340,36 @@ static void announce_story() {
     }
 }
 
+// ------------------------------------------------------------ Beschreibungen der Story-Filme
+#include "descriptions.inc"
+static void desc_tick() {
+    static const DescMovie* mv; static std::wstring id; static u64 ctx; static int next; static double last = -1; static bool told;
+    const auto& m = C->snap.story.movie;
+    if (!C->snap.story.valid || !m.valid || m.id.empty()) return;
+    if (m.id != id || m.context != ctx) {
+        id = m.id; ctx = m.context; next = 0; last = -1; mv = 0; told = false;
+        std::string a = u8s(m.id);
+        for (auto& x : g_descMovies) if (a == x.id) mv = &x;
+        plog("menue", "Film %s (%s), Beschreibungen: %d", a.c_str(), u8s(flow_class()).c_str(), mv ? mv->count : 0);
+    }
+    if (!m.movie_seconds || !m.playing || !m.presented) return;
+    double now = *m.movie_seconds;
+    if (now + 0.5 < last) { next = 0; plog("menue", "Film %s zurueckgesprungen auf %.1f s", u8s(id).c_str(), now); }
+    bool jump = last >= 0 && now - last > 2.0;           // vorgespult oder Ladepause: alte Zeilen auslassen
+    last = now;
+    if (!told) { told = true; plog("menue", "Film %s laeuft, Uhr %.2f s", u8s(id).c_str(), now); }
+    if (!mv || !S.movieDesc || m.paused || cap_menu_open()) return;
+    bool de = mod_lang() == LANG_DE;
+    while (next < mv->count) {
+        const auto& c = g_descCues[mv->first + next];
+        if (now < c.start) break;
+        next++;
+        if (jump || now > c.end - 0.4) continue;      // zu spaet, wuerde in den Dialog laufen
+        speak_game(de ? c.de : c.en, false);
+        break;
+    }
+}
+
 // ------------------------------------------------------------ Unbekannte Bildschirme: alle sichtbaren Textfelder
 struct Block { mvci::ObjectRef ref; };
 static int g_scanPos; static std::vector<mvci::ObjectRef> g_blocks; static size_t g_evalPos;
@@ -522,6 +552,9 @@ void game_tick() {
             else if (g_ch[1].have && t - g_ch[1].seenAt > 500) g_ch[1].reset();
         }
         announce_story();
+        for (auto& x : mvci::guide_log) plog("menue", "Tastenhinweis roh: %s", u8s(x).c_str());
+        mvci::guide_log.clear();
+    desc_tick();
         if (S.readTexts) other_tick();
     }
     if (g_readReq && (g_hudShot >= g_readReq || t - g_readReq > 600)) { g_readReq = 0; read_screen_now(); }

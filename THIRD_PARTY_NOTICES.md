@@ -42,6 +42,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
    changes made on 9 December 2026 and later: a reader for the button configuration screens (selection.cpp,
    selection.hpp) and more tracked classes (discovery.cpp).
    The addresses and the layout of the fight display used in src/dll/fight.cpp also come from Echo Stone.
+   The timing and the English text of the story movie descriptions (src/dll/descriptions.inc) come from
+   Echo Stone (data/descriptions/manifest.json); the German texts are a translation made for MvCInfiniteAccess.
+   The recorded audio files of Echo Stone are not included.
 
 4. MinHook, https://github.com/TsudaKageyu/minhook
 

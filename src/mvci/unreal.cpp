@@ -1,3 +1,5 @@
+#include <set>
+#include <vector>
 #include "mvci/unreal.hpp"
 #include "mvci/localization.hpp"
 #include <algorithm>
@@ -5,6 +7,7 @@
 #include <cwctype>
 #include <set>
 namespace mvci {
+std::vector<std::wstring> guide_log; // raw guide lines, fetched by the mod log
 MenuSnapshot story_commands(Unreal&,const std::function<std::optional<int>(Address)>&);
 MenuSnapshot online_menus(Unreal&,Address,const std::function<std::optional<int>(Address)>&);
 std::optional<MenuSnapshot> rendered_menu_option(Unreal&,Address,const std::function<std::optional<int>(Address)>&);
@@ -19,13 +22,40 @@ constexpr Address names_rva=0x35cafd0,objects_rva=0x35d36f0;
 bool pointer(Address a){return a>=0x10000&&a<0x800000000000;}
 std::uint64_t identity(const ObjectRef& o){return (static_cast<std::uint64_t>(static_cast<std::uint32_t>(o.serial))<<32)|static_cast<std::uint32_t>(o.index);}
 bool supported_label(const std::wstring& text){return !text.empty()&&text.rfind(L"msg_",0)!=0;}
+// MvCInfiniteAccess: names for the button tokens of a guide line, e.g. "<_RB>Skip" -> "RB: Skip".
+std::wstring token_name(const std::wstring& t){
+ const bool de=formatting_language()==Language::German;
+ if(t==L"LS")return L"L3";
+ if(t==L"RS")return L"R3";
+ if(t==L"SP_L")return de?L"Ansicht":L"View";
+ if(t==L"SP_R")return L"Start";
+ if(t==L"Dir")return de?L"Steuerkreuz":L"D-pad";
+ if(t==L"Sti")return L"Stick";
+ auto x=t;for(auto& c:x)if(c==L'_')c=L' ';
+ return x;
+}
 std::wstring legend(std::wstring s,bool keyboard){
- if(s.rfind(L"<_",0)!=0)return s;
- const auto end=s.find(L'>');if(end==std::wstring::npos)return s;
- const auto token=s.substr(0,end+1),label=s.substr(end+1);
- if(token==L"<_Decide>")return keyboard?tr(L"Enter: {0}",{label}):tr(L"Confirm: {0}",{label});
- if(token==L"<_Cancel>")return keyboard?tr(L"Backspace: {0}",{label}):tr(L"Cancel: {0}",{label});
- return label;
+ static std::set<std::wstring> seen;
+ if(s.find(L"<_")!=std::wstring::npos&&seen.size()<80&&seen.insert(s).second)guide_log.push_back((keyboard?L"PC ":L"Pad ")+s);
+ std::wstring buttons;std::wstring kind;
+ while(s.rfind(L"<_",0)==0){
+  const auto end=s.find(L'>');if(end==std::wstring::npos)break;
+  const auto token=s.substr(2,end-2);s=s.substr(end+1);
+  while(!s.empty()&&s[0]==L' ')s.erase(0,1);
+  if(token==L"Decide"||token==L"Cancel"){if(buttons.empty()&&kind.empty())kind=token;continue;}
+  // On the keyboard panel the game draws a key that this token does not name.
+  if(!keyboard&&!token.empty()){if(!buttons.empty())buttons+=L", ";buttons+=token_name(token);}
+ }
+ // Tokens in the middle of a line
+ for(std::size_t at=0;(at=s.find(L"<_",at))!=std::wstring::npos;){
+  const auto end=s.find(L'>',at);if(end==std::wstring::npos)break;
+  const auto name=keyboard?std::wstring():token_name(s.substr(at+2,end-at-2));
+  const auto put=name.empty()?std::wstring(L" "):L" "+name+L" ";s.replace(at,end-at+1,put);at+=put.size();
+ }
+ if(s.empty())return s;
+ if(kind==L"Decide")return keyboard?tr(L"Enter: {0}",{s}):tr(L"Confirm: {0}",{s});
+ if(kind==L"Cancel")return keyboard?tr(L"Backspace: {0}",{s}):tr(L"Cancel: {0}",{s});
+ return buttons.empty()?s:buttons+L": "+s;
 }
 }
 

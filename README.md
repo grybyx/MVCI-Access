@@ -17,7 +17,8 @@ Steam page: https://store.steampowered.com/app/493840/
 ### Features
 
 - Spoken mod menu with every switch, shown before the game on the first start (F11 or View + R3 later). Fully usable with the controller.
-- Reads menus, options with their values, character, stone and color selection, missions, collection, dialogs, button settings and on-screen texts.
+- Reads menus, options with their values, character, stone and color selection, missions, collection, dialogs, button settings, button hints and on-screen texts.
+- Describes all 80 story movies in short sentences, mostly in gaps between the dialogue (can be switched off).
 - Language and voice follow the game: German game → German announcements and a German voice, otherwise English.
 - Speech output: SAPI voices (default), OneCore voices or your screen reader (NVDA, JAWS and others), with ducking of the game sound.
 - In a fight:
@@ -65,7 +66,7 @@ Requirements: Steam version, build 18789511. A game update can stop the mod from
 
 ### Credits and license
 
-GPL-3.0. The game-reading layer in `src/mvci` comes from [Echo Stone](https://github.com/buu420/echo-stone) by buu420 (GPL-3.0). Also used: Prism (MPL-2.0), MinHook (BSD-2-Clause), Go (BSD-3-Clause). Details in `THIRD_PARTY_NOTICES.md`.
+GPL-3.0. The game-reading layer in `src/mvci` and the timing and English texts of the movie descriptions come from [Echo Stone](https://github.com/buu420/echo-stone) by buu420 (GPL-3.0). Also used: Prism (MPL-2.0), MinHook (BSD-2-Clause), Go (BSD-3-Clause). Details in `THIRD_PARTY_NOTICES.md`.
 
 Donation: https://buymeacoffee.com/blindretrogamer/ · Accessibility Mods by Grybyx: https://github.com/grybyx/
 
@@ -86,7 +87,8 @@ Steam-Seite: https://store.steampowered.com/app/493840/
 ### Funktionen
 
 - Gesprochenes Mod-Menü mit allen Schaltern, beim ersten Start vor dem Spiel (später F11 oder Ansicht + R3). Komplett mit dem Controller bedienbar.
-- Liest Menüs, Optionen mit Werten, Figuren-, Stein- und Farbauswahl, Missionen, Sammlung, Rückfragen, Tastenbelegung und Bildschirmtexte.
+- Liest Menüs, Optionen mit Werten, Figuren-, Stein- und Farbauswahl, Missionen, Sammlung, Rückfragen, Tastenbelegung, Tastenhinweise und Bildschirmtexte.
+- Beschreibt alle 80 Story-Filme in kurzen Sätzen, meist in Sprechpausen (abschaltbar).
 - Sprache und Stimme folgen dem Spiel: Spiel auf Deutsch → deutsche Ansagen und deutsche Stimme, sonst Englisch.
 - Sprachausgabe: SAPI-Stimmen (Standard), OneCore-Stimmen oder dein Screenreader (NVDA, JAWS und andere), Spielton wird beim Sprechen abgesenkt.
 - Im Kampf:
@@ -134,6 +136,6 @@ Voraussetzung: Steam-Fassung, Build 18789511. Nach einem Spiel-Update kann der M
 
 ### Dank und Lizenz
 
-GPL-3.0. Die Ausleseschicht in `src/mvci` stammt aus [Echo Stone](https://github.com/buu420/echo-stone) von buu420 (GPL-3.0). Außerdem verwendet: Prism (MPL-2.0), MinHook (BSD-2-Clause), Go (BSD-3-Clause). Einzelheiten in `THIRD_PARTY_NOTICES.md`.
+GPL-3.0. Die Ausleseschicht in `src/mvci` sowie Zeiten und englische Texte der Filmbeschreibungen stammen aus [Echo Stone](https://github.com/buu420/echo-stone) von buu420 (GPL-3.0). Außerdem verwendet: Prism (MPL-2.0), MinHook (BSD-2-Clause), Go (BSD-3-Clause). Einzelheiten in `THIRD_PARTY_NOTICES.md`.
 
 Spenden: https://buymeacoffee.com/blindretrogamer/ · Accessibility Mods by Grybyx: https://github.com/grybyx/

@@ -42,3 +42,4 @@ extern BpFn g_bp[BP_COUNT];
 bool bp_call(BpFn& f, const std::vector<std::pair<std::wstring, long long>>& in, std::vector<u8>& frame,
              mvci::Address obj = 0, const std::vector<std::pair<std::wstring, std::vector<u8>>>& raw = {});
 const BpParam* bp_param(const BpFn& f, const wchar_t* name);
+namespace mvci { extern std::vector<std::wstring> guide_log; }

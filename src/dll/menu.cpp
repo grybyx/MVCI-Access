@@ -94,6 +94,8 @@ static void build() {
         "Also reads an entry's description, and the button hints when a page opens. F4 reads them any time."));
     add(2, tog(&S.readStory, "Einblendungen vorlesen", "Read on-screen captions", "Liest Orte, Tipps, Ladebildschirme, Missionsziele und Ergebnisse.",
         "Reads locations, tips, loading screens, mission objectives and results."));
+    add(2, tog(&S.movieDesc, "Filme beschreiben", "Describe movies", "Kurze Beschreibungen in den Filmen des Story-Modus: wer zu sehen ist und was passiert. Sie kommen meist in Sprechpausen.",
+        "Short descriptions in the story movies: who is shown and what happens. They usually come in gaps between the dialogue."));
     add(2, tog(&S.readSubs, "Untertitel vorlesen", "Read subtitles", "Liest die Untertitel der Story. Standard aus, weil die Figuren auf Englisch sprechen. F2 liest den aktuellen Untertitel.",
         "Reads story subtitles. Off by default because the characters speak English. F2 reads the current subtitle."));
     add(2, tog(&S.readOther, "Unbekannte Bildschirme vorlesen", "Read unknown screens", "Erkennt der Mod einen Bildschirm nicht, liest er neue Texte darauf vor. Schalte das aus, wenn es zu viel wird.",
